@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katonah Taxi | Reservar</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <button class="sidebar-overlay" id="sidebar-overlay" type="button" aria-label="Cerrar menú"></button>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">K</div>
+        <div>
+          <p class="eyebrow">Cloud Mobility</p>
+          <h1>Katonah Taxi</h1>
+        </div>
+      </div>
+
+      <div class="security-card">
+        <p class="eyebrow">Modo seguro</p>
+        <h2>Reserva online desde cualquier lugar</h2>
+        <ul class="feature-list compact">
+          <li>Acceso cloud desde teléfono, casa y calle</li>
+          <li>Selección visual de pickup y destino</li>
+          <li>Confirmación automática y tracking</li>
+        </ul>
+      </div>
+
+      <nav class="nav-links">
+        <a class="is-active" href="./index.html">Reservar</a>
+        <a href="./viajes.html">Mis viajes</a>
+        <a href="./chofer.html">Portal chofer</a>
+      </nav>
+
+      <div class="account-card" id="account-card"></div>
+      <div id="logout-container"></div>
+
+      <div class="cloud-note">
+        <span class="status-dot"></span>
+        Disponible 100% online
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="app-header">
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menú">Menu</button>
+        <div class="app-header-copy">
+          <p class="eyebrow">Cliente web</p>
+          <strong>Reservas y tracking</strong>
+        </div>
+      </header>
+
+      <section class="content-grid booking-layout">
+        <article class="panel span-12" id="booking-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Nueva reserva</p>
+              <h3>Solicita un taxi en segundos</h3>
+            </div>
+          </div>
+
+          <div class="account-inline" id="account-inline"></div>
+
+          <form class="booking-form" id="booking-form">
+            <div class="form-grid">
+              <label>
+                <span>Tipo de servicio</span>
+                <select name="serviceType">
+                  <option value="Immediate">Taxi inmediato</option>
+                  <option value="Reserved">Reservación futura</option>
+                  <option value="Medical">Transporte médico</option>
+                  <option value="Airport">Aeropuerto</option>
+                </select>
+              </label>
+
+              <label>
+                <span>Método de pago</span>
+                <select name="paymentMethod">
+                  <option value="Cash">Efectivo</option>
+                  <option value="Card">Tarjeta</option>
+                  <option value="Check">Cheque mensual</option>
+                  <option value="Contract">Cuenta corporativa</option>
+                </select>
+              </label>
+
+              <label class="full">
+                <span>Pickup</span>
+                <input name="pickup" type="text" placeholder="15 Katonah Ave, Katonah, NY" required>
+              </label>
+
+              <label class="full">
+                <span>Destino</span>
+                <input name="dropoff" type="text" placeholder="Westchester Medical Center" required>
+              </label>
+
+              <label class="reservation-only hidden-field">
+                <span>Fecha</span>
+                <input name="date" type="date" required>
+              </label>
+
+              <label class="reservation-only hidden-field">
+                <span>Hora</span>
+                <input name="time" type="time" required>
+              </label>
+
+              <label class="reservation-only hidden-field">
+                <span>Paradas extra</span>
+                <input name="stops" type="number" min="0" value="0">
+              </label>
+
+              <label class="reservation-only hidden-field">
+                <span>Waiting time</span>
+                <input name="waiting" type="number" min="0" value="0">
+              </label>
+
+              <label class="full">
+                <span>Notas</span>
+                <textarea name="notes" rows="3" placeholder="Silla de ruedas, equipaje, instrucciones especiales"></textarea>
+              </label>
+            </div>
+
+            <section class="map-picker">
+              <div class="map-picker-header">
+                <div>
+                  <p class="eyebrow">Mapa interactivo</p>
+                  <h4>Selecciona pickup y destino en el mapa</h4>
+                </div>
+                <div class="map-mode-switch">
+                  <button class="map-mode-button is-active" id="pickup-mode" type="button">Elegir pickup</button>
+                  <button class="map-mode-button" id="dropoff-mode" type="button">Elegir destino</button>
+                </div>
+              </div>
+              <div class="map-frame" id="map"></div>
+              <div class="map-status" id="map-status"></div>
+            </section>
+
+            <div class="estimate-card" id="estimate-card"></div>
+
+            <div class="form-actions">
+              <button class="primary-button" id="submit-booking" type="submit">Confirmar reservación</button>
+              <button class="ghost-button" id="fill-demo" type="button">Cargar ejemplo</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="panel span-4 hidden-panel" id="tracking-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Tracking del viaje</p>
+              <h3>Estado en tiempo real</h3>
+            </div>
+          </div>
+          <div class="tracking-card" id="tracking-card"></div>
+          <div class="timeline" id="client-status"></div>
+        </article>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="./auth.js"></script>
+  <script src="./sidebar.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="./app.js"></script>
+</body>
+</html>

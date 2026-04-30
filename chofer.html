@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katonah Taxi | Portal chofer</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <button class="sidebar-overlay" id="sidebar-overlay" type="button" aria-label="Cerrar menú"></button>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">K</div>
+        <div>
+          <p class="eyebrow">Cloud Mobility</p>
+          <h1>Katonah Taxi</h1>
+        </div>
+      </div>
+
+      <div class="security-card">
+        <p class="eyebrow">Chofer</p>
+        <h2>Portal individual de viajes y balance</h2>
+        <ul class="feature-list compact">
+          <li>Días trabajados y viajes realizados</li>
+          <li>Comisión, gasolina y car wash</li>
+          <li>Balance final pendiente</li>
+        </ul>
+      </div>
+
+      <nav class="nav-links">
+        <a href="./index.html">Reservar</a>
+        <a href="./viajes.html">Mis viajes</a>
+        <a class="is-active" href="./chofer.html">Portal chofer</a>
+      </nav>
+
+      <div class="account-card" id="account-card"></div>
+      <div id="logout-container"></div>
+
+      <div class="cloud-note">
+        <span class="status-dot"></span>
+        Disponible 100% online
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="app-header">
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menú">Menu</button>
+        <div class="app-header-copy">
+          <p class="eyebrow">Portal chofer</p>
+          <strong>Operación individual</strong>
+        </div>
+      </header>
+
+      <section class="hero app-hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Chofer</p>
+          <h2>Consulta viajes asignados, gastos y lo pendiente por entregar</h2>
+          <p class="hero-text">
+            Esta página concentra la experiencia individual del conductor con su resumen operativo,
+            detalle del viaje y estado de cuenta.
+          </p>
+        </div>
+
+        <section class="hero-panel">
+          <div class="hero-panel-header">
+            <p class="eyebrow">Resumen</p>
+            <strong>Cuenta del chofer</strong>
+          </div>
+          <div class="mini-grid" id="kpi-grid"></div>
+        </section>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel span-7">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Resumen operativo</p>
+              <h3>Viajes, comisión, gastos y pagos</h3>
+            </div>
+          </div>
+          <div class="driver-cards" id="driver-cards"></div>
+        </article>
+
+        <article class="panel span-5">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Servicio asignado</p>
+              <h3>Detalle completo del viaje</h3>
+            </div>
+          </div>
+          <div class="trip-breakdown" id="trip-breakdown"></div>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel span-7">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Historial del chofer</p>
+              <h3>Lo generado y lo pendiente por entregar</h3>
+            </div>
+          </div>
+          <div class="invoice-table-wrap">
+            <table class="invoice-table">
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Servicio</th>
+                  <th>Total</th>
+                  <th>Compañía</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="invoice-table-body"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel span-5">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Visibilidad</p>
+              <h3>Lo que consulta el chofer</h3>
+            </div>
+          </div>
+          <div class="payment-grid" id="driver-visibility"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="./auth.js"></script>
+  <script src="./sidebar.js"></script>
+  <script src="./chofer.js"></script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+window.KATONAH_CONFIG = {
+  googleMapsApiKey: "REPLACE_WITH_GOOGLE_MAPS_API_KEY"
+};

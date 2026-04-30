@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katonah Taxi | Mis viajes</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <button class="sidebar-overlay" id="sidebar-overlay" type="button" aria-label="Cerrar menú"></button>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">K</div>
+        <div>
+          <p class="eyebrow">Cloud Mobility</p>
+          <h1>Katonah Taxi</h1>
+        </div>
+      </div>
+
+      <div class="security-card">
+        <p class="eyebrow">Cliente</p>
+        <h2>Historial, tracking y mensajes</h2>
+        <ul class="feature-list compact">
+          <li>Reservaciones futuras y recientes</li>
+          <li>Tracking del servicio asignado</li>
+          <li>Confirmaciones por SMS y email</li>
+        </ul>
+      </div>
+
+      <nav class="nav-links">
+        <a href="./index.html">Reservar</a>
+        <a class="is-active" href="./viajes.html">Mis viajes</a>
+        <a href="./chofer.html">Portal chofer</a>
+      </nav>
+
+      <div class="account-card" id="account-card"></div>
+      <div id="logout-container"></div>
+
+      <div class="cloud-note">
+        <span class="status-dot"></span>
+        Disponible 100% online
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="app-header">
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menú">Menu</button>
+        <div class="app-header-copy">
+          <p class="eyebrow">Cliente web</p>
+          <strong>Mis viajes</strong>
+        </div>
+      </header>
+
+      <section class="hero app-hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Cliente</p>
+          <h2>Consulta tus viajes, confirmaciones y estado del servicio</h2>
+          <p class="hero-text">
+            Esta página reúne las reservaciones del cliente, el seguimiento del viaje y los mensajes
+            automáticos enviados por la plataforma.
+          </p>
+        </div>
+
+        <section class="hero-panel">
+          <div class="hero-panel-header">
+            <p class="eyebrow">Resumen</p>
+            <strong>Actividad del cliente</strong>
+          </div>
+          <div class="mini-grid" id="kpi-grid"></div>
+        </section>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel span-8">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Mis viajes</p>
+              <h3>Próximas reservaciones y servicios recientes</h3>
+            </div>
+            <span class="tag">Cliente</span>
+          </div>
+          <div class="booking-list" id="booking-list"></div>
+        </article>
+
+        <article class="panel span-4">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Tracking</p>
+              <h3>Estado en tiempo real</h3>
+            </div>
+          </div>
+          <div class="tracking-card" id="tracking-card"></div>
+          <div class="timeline" id="client-status"></div>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel span-6">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Mensajería</p>
+              <h3>SMS y email enviados</h3>
+            </div>
+          </div>
+          <div class="message-stack" id="message-stack"></div>
+        </article>
+
+        <article class="panel span-6">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Confianza del cliente</p>
+              <h3>Información visible en cada paso</h3>
+            </div>
+          </div>
+          <div class="integration-list" id="trust-list"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="./auth.js"></script>
+  <script src="./sidebar.js"></script>
+  <script src="./viajes.js"></script>
+</body>
+</html>
